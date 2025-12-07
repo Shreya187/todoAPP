@@ -1,35 +1,46 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { TaskProvider } from "../context/TaskContext";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    <TaskProvider>
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: "#4CAF50",
+          tabBarInactiveTintColor: "gray",
+          tabBarStyle: { backgroundColor: "#fff", borderTopWidth: 0, elevation: 5 },
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Home",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="home" color={color} size={size} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="completed"
+          options={{
+            title: "Completed",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="checkmark-done" color={color} size={size} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="pending"
+          options={{
+            title: "Pending",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="time" color={color} size={size} />
+            ),
+          }}
+        />
+      </Tabs>
+    </TaskProvider>
   );
 }
